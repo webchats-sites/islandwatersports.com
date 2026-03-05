@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Island Water Sports | Surf & Skate Shop | Deerfield Beach, Florida</title>
+  <meta name="description" content="Family-owned surf & skate shop since 1978. Shop surfboards, wetsuits, skateboards & more. Surf lessons, camps & rentals in South Florida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0a1628',
+            teal: '#0891b2',
+            sand: '#f5f0e8',
+            coral: '#e87461',
+          },
+          fontFamily: {
+            heading: ['Barlow Condensed', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; }
+    .font-heading { font-family: 'Barlow Condensed', sans-serif; }
+    .focus-ring:focus { outline: 2px solid #0891b2; outline-offset: 2px; }
+    .animate-fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .animate-fade-in.visible { opacity: 1; transform: translateY(0); }
+    .announcement-item { display: none; }
+    .announcement-item.active { display: block; }
+    .header-scrolled { background: rgba(255,255,255,0.98) !important; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .category-card img { transition: transform 0.5s ease; }
+    .category-card:hover img { transform: scale(1.08); }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+  <!-- 1. Announcement Bar -->
+  <div class="bg-teal text-white text-sm py-2 overflow-hidden" role="region" aria-label="Announcements">
+    <div id="announcement-marquee" class="text-center font-body font-medium">
+      <span class="announcement-item active">FREE SURF LESSONS EVERY SATURDAY 7-9AM</span>
+      <span class="announcement-item">FREE SHIPPING ON ORDERS $50+</span>
+      <span class="announcement-item">FREE RETURNS</span>
+      <span class="announcement-item">FREE STICKERS WITH ALL ORDERS</span>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header -->
+  <header id="main-header" class="sticky top-0 z-50 bg-white transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="https://islandwatersports.com" class="focus-ring rounded-lg flex-shrink-0">
+          <img src="https://islandwatersports.com/cdn/shop/files/Logo_Vector.svg?v=1741125519" alt="Island Water Sports" class="h-10 lg:h-12 w-auto">
+        </a>
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+          <a href="https://islandwatersports.com/collections/all-collections" class="font-body font-medium text-navy hover:text-teal transition-colors focus-ring rounded">Shop</a>
+          <a href="https://islandwatersports.com/pages/islandcamps" class="font-body font-medium text-navy hover:text-teal transition-colors focus-ring rounded">Surf Camp</a>
+          <a href="https://fareharbor.com/embeds/book/islandwatersportsfl/?full-items=yes&flow=50829" class="font-body font-medium text-navy hover:text-teal transition-colors focus-ring rounded">Lessons & Rentals</a>
+          <a href="https://islandwatersports.com/pages/locations" class="font-body font-medium text-navy hover:text-teal transition-colors focus-ring rounded">Locations</a>
+          <a href="https://islandwatersports.com/pages/about-us" class="font-body font-medium text-navy hover:text-teal transition-colors focus-ring rounded">About Us</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <a href="https://islandwatersports.com/search" class="focus-ring rounded p-2 text-navy hover:text-teal" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </a>
+          <a href="https://islandwatersports.com/account" class="focus-ring rounded p-2 text-navy hover:text-teal hidden sm:block" aria-label="Account">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </a>
+          <a href="https://islandwatersports.com/cart" class="focus-ring rounded p-2 text-navy hover:text-teal" aria-label="Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </a>
+          <button id="mobile-menu-btn" class="lg:hidden focus-ring rounded p-2 text-navy" aria-label="Open menu" aria-expanded="false">
+            <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-nav" class="lg:hidden hidden bg-white border-t border-gray-200">
+      <div class="px-4 py-4 space-y-2">
+        <a href="https://islandwatersports.com/collections/all-collections" class="block py-2 font-medium text-navy hover:text-teal focus-ring rounded">Shop</a>
+        <a href="https://islandwatersports.com/pages/islandcamps" class="block py-2 font-medium text-navy hover:text-teal focus-ring rounded">Surf Camp</a>
+        <a href="https://fareharbor.com/embeds/book/islandwatersportsfl/?full-items=yes&flow=50829" class="block py-2 font-medium text-navy hover:text-teal focus-ring rounded">Lessons & Rentals</a>
+        <a href="https://islandwatersports.com/pages/locations" class="block py-2 font-medium text-navy hover:text-teal focus-ring rounded">Locations</a>
+        <a href="https://islandwatersports.com/pages/about-us" class="block py-2 font-medium text-navy hover:text-teal focus-ring rounded">About Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Hero Section -->
+  <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden" aria-label="Hero">
+    <div class="absolute inset-0">
+      <img src="https://islandwatersports.com/cdn/shop/files/surfer_dude.jpg?v=1664983445&width=1920" alt="Surfer riding a wave" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white">
+      <h1 class="font-heading font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight mb-4 animate-fade-in">
+        Your One-Stop Shop for Surf & Skate
+      </h1>
+      <p class="font-body text-lg sm:text-xl text-white/95 mb-8 animate-fade-in" style="animation-delay: 0.1s">
+        Family Owned & Operated Since 1978 · Deerfield Beach, Florida
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style="animation-delay: 0.2s">
+        <a href="https://islandwatersports.com/collections/all-collections" class="inline-flex items-center justify-center px-8 py-4 bg-teal text-white font-body font-semibold rounded-lg hover:bg-teal/90 transition-colors focus-ring">
+          Shop Now
+        </a>
+        <a href="https://fareharbor.com/embeds/book/islandwatersportsfl/?full-items=yes&flow=50829" class="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-body font-semibold rounded-lg hover:bg-white hover:text-navy transition-colors focus-ring">
+          Book Lessons
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Trust Bar -->
+  <section class="bg-navy py-12 sm:py-16" aria-label="Trust features">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="animate-fade-in text-center">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal/20 text-teal mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          </div>
+          <p class="font-body font-semibold text-white">Free Shipping $50+</p>
+        </div>
+        <div class="animate-fade-in text-center">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal/20 text-teal mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <p class="font-body font-semibold text-white">Free Returns</p>
+        </div>
+        <div class="animate-fade-in text-center">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal/20 text-teal mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <p class="font-body font-semibold text-white">4 Locations in South FL</p>
+        </div>
+        <div class="animate-fade-in text-center">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal/20 text-teal mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <p class="font-body font-semibold text-white">Free Lessons Every Saturday</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Category Grid -->
+  <section class="py-16 sm:py-24" aria-labelledby="category-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 id="category-heading" class="font-heading font-black text-4xl sm:text-5xl text-navy text-center mb-12 animate-fade-in">
+        Shop by Category
+      </h2>
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <a href="https://islandwatersports.com/collections/surf-boards-shortboards" class="category-card group block relative aspect-[4/5] rounded-xl overflow-hidden focus-ring animate-fade-in">
+          <img src="https://islandwatersports.com/cdn/shop/files/fsdv.jpg?v=1671722116&width=740" alt="Surfboards" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent"></div>
+          <span class="absolute bottom-0 left-0 right-0 p-4 font-heading font-bold text-2xl text-white">Surfboards</span>
+        </a>
+        <a href="https://islandwatersports.com/collections/wetsuits" class="category-card group block relative aspect-[4/5] rounded-xl overflow-hidden focus-ring animate-fade-in">
+          <img src="https://islandwatersports.com/cdn/shop/collections/womens_wetsuits.webp?v=1710188132&width=740" alt="Wetsuits" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent"></div>
+          <span class="absolute bottom-0 left-0 right-0 p-4 font-heading font-bold text-2xl text-white">Wetsuits</span>
+        </a>
+        <a href="https://islandwatersports.com/collections/skate-skate-decks-decks" class="category-card group block relative aspect-[4/5] rounded-xl overflow-hidden focus-ring animate-fade-in">
+          <img src="https://islandwatersports.com/cdn/shop/files/210000220868.jpg?v=1749662288&width=740" alt="Skateboards" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent"></div>
+          <span class="absolute bottom-0 left-0 right-0 p-4 font-heading font-bold text-2xl text-white">Skateboards</span>
+        </a>
+        <a href="https://islandwatersports.com/collections/womens-swim-collection" class="category-card group block relative aspect-[4/5] rounded-xl overflow-hidden focus-ring animate-fade-in">
+          <img src="https://islandwatersports.com/cdn/shop/files/ygxk7mic72sknlnbdvtn.jpg?v=1762491535&width=740" alt="Women's Swim" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent"></div>
+          <span class="absolute bottom-0 left-0 right-0 p-4 font-heading font-bold text-2xl text-white">Women's Swim</span>
+        </a>
+        <a href="https://islandwatersports.com/collections/kids-collection" class="category-card group block relative aspect-[4/5] rounded-xl overflow-hidden focus-ring animate-fade-in">
+          <img src="https://islandwatersports.com/cdn/shop/files/210000224290.jpg?v=1758055491&width=740" alt="Kids" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent"></div>
+          <span class="absolute bottom-0 left-0 right-0 p-4 font-heading font-bold text-2xl text-white">Kids</span>
+        </a>
+        <a href="https://islandwatersports.com/collections/mens-boardshorts" class="category-card group block relative aspect-[4/5] rounded-xl overflow-hidden focus-ring animate-fade-in">
+          <img src="https://islandwatersports.com/cdn/shop/files/owkg1youh2smibs7elky.jpg?v=1758055491&width=740" alt="Men's Boardshorts" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent"></div>
+          <span class="absolute bottom-0 left-0 right-0 p-4 font-heading font-bold text-2xl text-white">Men's Boardshorts</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Surf Camp & Lessons -->
+  <section class="bg-sand py-16 sm:py-24" aria-labelledby="surf-camp-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="animate-fade-in order-2 lg:order-1">
+          <img src="https://islandwatersports.com/cdn/shop/files/surfcamp_dfb_I23A0091.jpg?v=1769732578&width=980" alt="Surf camp at Deerfield Beach" class="rounded-xl w-full object-cover aspect-[4/3] shadow-lg">
+        </div>
+        <div class="animate-fade-in order-1 lg:order-2">
+          <p class="font-body font-semibold text-teal uppercase tracking-wider mb-2">Island Camps</p>
+          <h2 id="surf-camp-heading" class="font-heading font-black text-4xl sm:text-5xl text-navy mb-4">
+            Surf Camp & Lessons
+          </h2>
+          <p class="font-heading font-bold text-navy text-xl mb-4">Teaching you how to shred since 1978</p>
+          <p class="font-body text-gray-700 mb-6">
+            Join us for surf camp during Spring, Summer & Public Holidays! Ages 5–14. Private & group lessons available year-round. Plus, FREE surf lessons every Saturday from 7–9 AM at Deerfield Beach.
+          </p>
+          <p class="font-body text-gray-700 mb-2"><strong>Locations:</strong> Deerfield Beach & Boca Raton</p>
+          <p class="font-body text-gray-700 mb-6"><strong>Phone:</strong> Call or Text: <a href="tel:9542812797" class="text-teal hover:underline focus-ring rounded">954-281-2797</a></p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="https://fareharbor.com/embeds/book/islandwatersportsfl/?full-items=yes&flow=50829" class="inline-flex items-center justify-center px-8 py-4 bg-teal text-white font-body font-semibold rounded-lg hover:bg-teal/90 transition-colors focus-ring">
+              Book Your Experience
+            </a>
+            <a href="https://islandwatersports.com/pages/islandcamps" class="inline-flex items-center justify-center px-8 py-4 border-2 border-navy text-navy font-body font-semibold rounded-lg hover:bg-navy hover:text-white transition-colors focus-ring">
+              Learn About Camp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Our Story / Heritage -->
+  <section class="bg-navy py-16 sm:py-24" aria-labelledby="story-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="animate-fade-in">
+          <img src="https://islandwatersports.com/cdn/shop/files/store_front.jpg?v=1715023729&width=980" alt="Island Water Sports store front" class="rounded-xl w-full object-cover aspect-[4/3] shadow-xl">
+        </div>
+        <div class="animate-fade-in">
+          <p class="font-body font-semibold text-teal uppercase tracking-wider mb-2">Est. 1978</p>
+          <h2 id="story-heading" class="font-heading font-black text-4xl sm:text-5xl text-white mb-6">
+            More Than a Surf Shop
+          </h2>
+          <p class="font-body text-white/90 text-lg leading-relaxed mb-8">
+            Summer of 1978 — Kirk Cottrell, $15,000, and 500 square feet in Pompano Beach. That's how Island Water Sports was born. Today, Kirk's children Cheyne, Karly & Linsey carry on the legacy across four South Florida locations. At IWS, surfing is not just our business — it's our blood. We are second and third-generation surfers and skateboarders.
+          </p>
+          <a href="https://islandwatersports.com/pages/about-us" class="inline-flex items-center justify-center px-8 py-4 bg-teal text-white font-body font-semibold rounded-lg hover:bg-teal/90 transition-colors focus-ring">
+            Our Story
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Brands We Carry -->
+  <section class="py-16 sm:py-20 bg-white overflow-hidden" aria-label="Brands we carry">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-black text-3xl sm:text-4xl text-navy text-center mb-12 animate-fade-in">
+        Brands We Carry
+      </h2>
+      <div class="flex flex-wrap justify-center gap-x-12 gap-y-6 text-gray-400 font-body font-medium text-lg sm:text-xl">
+        <span class="animate-fade-in">Channel Islands</span>
+        <span class="animate-fade-in">Firewire</span>
+        <span class="animate-fade-in">Pyzel</span>
+        <span class="animate-fade-in">HaydenShapes</span>
+        <span class="animate-fade-in">Sharp Eye</span>
+        <span class="animate-fade-in">SMTH Shapes</span>
+        <span class="animate-fade-in">Orion</span>
+        <span class="animate-fade-in">Impala</span>
+        <span class="animate-fade-in">Rainbow</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Store Locations -->
+  <section class="bg-sand py-16 sm:py-24" aria-labelledby="locations-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 id="locations-heading" class="font-heading font-black text-4xl sm:text-5xl text-navy text-center mb-12 animate-fade-in">
+        Visit Us in South Florida
+      </h2>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm animate-fade-in">
+          <h3 class="font-heading font-bold text-xl text-navy mb-1">Deerfield Beach</h3>
+          <p class="text-sm text-teal font-medium mb-3">HQ</p>
+          <p class="font-body text-gray-700 mb-2">1985 NE 2nd St, FL 33441</p>
+          <p class="font-body mb-2"><a href="tel:9544274929" class="text-teal hover:underline focus-ring rounded">(954) 427-4929</a></p>
+          <p class="font-body text-sm text-gray-600 mb-4">Mon-Fri 9-9, Sat 7-9, Sun 10-8</p>
+          <a href="https://maps.app.goo.gl/mE2AGVxLo58SGC1L8" target="_blank" rel="noopener noreferrer" class="font-body font-semibold text-teal hover:underline focus-ring rounded">Get Directions →</a>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm animate-fade-in">
+          <h3 class="font-heading font-bold text-xl text-navy mb-1">Pompano Beach</h3>
+          <p class="text-sm text-teal font-medium mb-3">&nbsp;</p>
+          <p class="font-body text-gray-700 mb-2">3405 Pier Street, FL 33062</p>
+          <p class="font-body mb-2"><a href="tel:9544259350" class="text-teal hover:underline focus-ring rounded">(954) 425-9350</a></p>
+          <p class="font-body text-sm text-gray-600 mb-4">Mon-Sun 8-8</p>
+          <a href="https://maps.app.goo.gl/Jy1A7RU7sMj7TcUw7" target="_blank" rel="noopener noreferrer" class="font-body font-semibold text-teal hover:underline focus-ring rounded">Get Directions →</a>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm animate-fade-in">
+          <h3 class="font-heading font-bold text-xl text-navy mb-1">Boca Raton</h3>
+          <p class="text-sm text-teal font-medium mb-3">Boca Surf & Sail</p>
+          <p class="font-body text-gray-700 mb-2">3191 N Federal Hwy, FL 33431</p>
+          <p class="font-body mb-2"><a href="tel:5613948818" class="text-teal hover:underline focus-ring rounded">(561) 394-8818</a></p>
+          <p class="font-body text-sm text-gray-600 mb-4">Mon-Fri 9-7, Sat 9-7, Sun 10-6</p>
+          <a href="https://maps.app.goo.gl/Kp4LJTTrR575LyUg8" target="_blank" rel="noopener noreferrer" class="font-body font-semibold text-teal hover:underline focus-ring rounded">Get Directions →</a>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm animate-fade-in">
+          <h3 class="font-heading font-bold text-xl text-navy mb-1">Delray Beach</h3>
+          <p class="text-sm text-teal font-medium mb-3">&nbsp;</p>
+          <p class="font-body text-gray-700 mb-2">1218 E Atlantic Ave, FL 33483</p>
+          <p class="font-body mb-2"><a href="tel:5612722052" class="text-teal hover:underline focus-ring rounded">(561) 272-2052</a></p>
+          <p class="font-body text-sm text-gray-600 mb-4">Mon-Sun 9-9</p>
+          <a href="https://maps.app.goo.gl/qPHQ3B4cHdfXaXZY8" target="_blank" rel="noopener noreferrer" class="font-body font-semibold text-teal hover:underline focus-ring rounded">Get Directions →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Instagram CTA -->
+  <section class="py-16 sm:py-24 bg-gradient-to-br from-navy to-teal" aria-labelledby="social-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h2 id="social-heading" class="font-heading font-black text-4xl sm:text-5xl text-white mb-2 animate-fade-in">
+        Follow the Stoke
+      </h2>
+      <p class="font-body text-xl text-white/90 mb-8 animate-fade-in">@islandwatersports</p>
+      <div class="flex justify-center gap-6 mb-8 animate-fade-in">
+        <a href="https://www.instagram.com/islandwatersports/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-teal/80 transition-colors focus-ring rounded p-2" aria-label="Instagram">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/IslandWaterSportsFL" target="_blank" rel="noopener noreferrer" class="text-white hover:text-teal/80 transition-colors focus-ring rounded p-2" aria-label="Facebook">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/user/islandwatersportsdfb" target="_blank" rel="noopener noreferrer" class="text-white hover:text-teal/80 transition-colors focus-ring rounded p-2" aria-label="YouTube">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@islandwatersports" target="_blank" rel="noopener noreferrer" class="text-white hover:text-teal/80 transition-colors focus-ring rounded p-2" aria-label="TikTok">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+        <a href="https://twitter.com/IWSDeerfield" target="_blank" rel="noopener noreferrer" class="text-white hover:text-teal/80 transition-colors focus-ring rounded p-2" aria-label="Twitter">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <a href="https://www.instagram.com/islandwatersports/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 bg-white text-navy font-body font-semibold rounded-lg hover:bg-sand transition-colors focus-ring animate-fade-in">
+        Follow Us on Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- 11. Footer -->
+  <footer class="bg-navy text-white pt-16 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col items-center text-center mb-12">
+        <a href="https://islandwatersports.com" class="focus-ring rounded mb-4">
+          <img src="https://islandwatersports.com/cdn/shop/files/Logo_Vector.svg?v=1741125519" alt="Island Water Sports" class="h-12 w-auto brightness-0 invert">
+        </a>
+        <p class="font-body text-white/80">Family Owned & Operated Since 1978</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div>
+          <h3 class="font-heading font-bold text-lg mb-4">Shop</h3>
+          <ul class="space-y-2 font-body text-white/80">
+            <li><a href="https://islandwatersports.com/collections/surf-boards-shortboards" class="hover:text-teal transition-colors focus-ring rounded">Surfboards</a></li>
+            <li><a href="https://islandwatersports.com/collections/wetsuits" class="hover:text-teal transition-colors focus-ring rounded">Wetsuits</a></li>
+            <li><a href="https://islandwatersports.com/collections/skate-skate-decks-decks" class="hover:text-teal transition-colors focus-ring rounded">Skateboards</a></li>
+            <li><a href="https://islandwatersports.com/collections/womens-swim-collection" class="hover:text-teal transition-colors focus-ring rounded">Women's Swim</a></li>
+            <li><a href="https://islandwatersports.com/collections/kids-collection" class="hover:text-teal transition-colors focus-ring rounded">Kids</a></li>
+            <li><a href="https://islandwatersports.com/collections/mens-boardshorts" class="hover:text-teal transition-colors focus-ring rounded">Men's Boardshorts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg mb-4">Experience</h3>
+          <ul class="space-y-2 font-body text-white/80">
+            <li><a href="https://islandwatersports.com/pages/islandcamps" class="hover:text-teal transition-colors focus-ring rounded">Surf Camp</a></li>
+            <li><a href="https://fareharbor.com/embeds/book/islandwatersportsfl/?full-items=yes&flow=50829" class="hover:text-teal transition-colors focus-ring rounded">Lessons & Rentals</a></li>
+            <li><a href="https://islandwatersports.com/pages/locations" class="hover:text-teal transition-colors focus-ring rounded">Locations</a></li>
+            <li><a href="https://islandwatersports.com/pages/about-us" class="hover:text-teal transition-colors focus-ring rounded">About Us</a></li>
+            <li><a href="https://islandwatersports.com/blogs/news" class="hover:text-teal transition-colors focus-ring rounded">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg mb-4">Help</h3>
+          <ul class="space-y-2 font-body text-white/80">
+            <li><a href="https://islandwatersports.com/pages/shipping" class="hover:text-teal transition-colors focus-ring rounded">Shipping</a></li>
+            <li><a href="https://islandwatersports.com/pages/returns" class="hover:text-teal transition-colors focus-ring rounded">Returns</a></li>
+            <li><a href="https://islandwatersports.com/pages/contact" class="hover:text-teal transition-colors focus-ring rounded">Contact Us</a></li>
+            <li><a href="https://islandwatersports.com/pages/klarna" class="hover:text-teal transition-colors focus-ring rounded">Klarna</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg mb-4">Locations</h3>
+          <ul class="space-y-2 font-body text-white/80 text-sm">
+            <li>Deerfield Beach: <a href="tel:9544274929" class="hover:text-teal transition-colors focus-ring rounded">(954) 427-4929</a></li>
+            <li>Pompano Beach: <a href="tel:9544259350" class="hover:text-teal transition-colors focus-ring rounded">(954) 425-9350</a></li>
+            <li>Boca Raton: <a href="tel:5613948818" class="hover:text-teal transition-colors focus-ring rounded">(561) 394-8818</a></li>
+            <li>Delray Beach: <a href="tel:5612722052" class="hover:text-teal transition-colors focus-ring rounded">(561) 272-2052</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex justify-center gap-6 mb-8">
+        <a href="https://www.instagram.com/islandwatersports/" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-teal transition-colors focus-ring rounded p-2" aria-label="Instagram">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/IslandWaterSportsFL" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-teal transition-colors focus-ring rounded p-2" aria-label="Facebook">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/user/islandwatersportsdfb" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-teal transition-colors focus-ring rounded p-2" aria-label="YouTube">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@islandwatersports" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-teal transition-colors focus-ring rounded p-2" aria-label="TikTok">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+        <a href="https://twitter.com/IWSDeerfield" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-teal transition-colors focus-ring rounded p-2" aria-label="Twitter">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 mb-8 text-sm font-body text-white/60">
+        <span>Visa</span>
+        <span>Mastercard</span>
+        <span>Amex</span>
+        <span>Klarna</span>
+      </div>
+      <div class="border-t border-white/20 pt-8 text-center">
+        <p class="font-body text-white/60 text-sm">© 2026 Island Water Sports. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Announcement bar rotation
+    (function() {
+      const items = document.querySelectorAll('.announcement-item');
+      if (items.length === 0) return;
+      let idx = 0;
+      setInterval(function() {
+        items[idx].classList.remove('active');
+        idx = (idx + 1) % items.length;
+        items[idx].classList.add('active');
+      }, 3000);
+    })();
+
+    // Header scroll effect
+    (function() {
+      const header = document.getElementById('main-header');
+      if (!header) return;
+      const onScroll = function() {
+        header.classList.toggle('header-scrolled', window.scrollY > 50);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Mobile menu toggle
+    (function() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const nav = document.getElementById('mobile-nav');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        const isOpen = !nav.classList.contains('hidden');
+        nav.classList.toggle('hidden', isOpen);
+        menuIcon.classList.toggle('hidden', !isOpen);
+        closeIcon.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', !isOpen);
+        btn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+      });
+    })();
+
+    // IntersectionObserver fade-in
+    (function() {
+      const els = document.querySelectorAll('.animate-fade-in');
+      if (els.length === 0) return;
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+      els.forEach(function(el) { observer.observe(el); });
+    })();
+
+    // Smooth scroll for anchor links (native scroll-behavior handles this)
+  </script>
+</body>
+</html>
